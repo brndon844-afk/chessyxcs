@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Dojo Opening Catur</title>
+<link rel="manifest" href="manifest.json"><meta name="theme-color" content="#05070c"><link rel="icon" href="icon-192.png">
+<meta name="claude:search" content="Latihan opening catur dalam bahasa Indonesia. Pelajari variasi langkah demi langkah, uji hafalan, lalu lawan bot dengan sistem matchmaking berperingkat.">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#e9eef0;--card:#fff;--ink:#14262e;--mut:#56707a;--acc:#0e6b73;--on:#fff}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0f1c22;--card:#182a32;--ink:#e6eff1;--mut:#94adb5;--acc:#4cc3c9;--on:#06181c}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0f1c22;--card:#182a32;--ink:#e6eff1;--mut:#94adb5;--acc:#4cc3c9;--on:#06181c}
+*{box-sizing:border-box}#wrap{position:relative;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}#board{touch-action:none}
+.play{min-height:7.5em}.ghost,.spark{position:fixed;pointer-events:none;z-index:20;line-height:1;transform:translate(-50%,-50%)}
+.spark{color:#f2b01e;font-size:18px;animation:pop .6s ease-out forwards}@keyframes pop{to{transform:translate(calc(-50% + var(--x)),calc(-50% + var(--y))) scale(.3) rotate(180deg);opacity:0}}
+#over:not(:empty){position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:80%;background:var(--card);border-radius:12px;padding:14px;text-align:center;box-shadow:0 8px 30px #0008}#over .row{justify-content:center}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+main{max-width:460px;margin:auto;padding:14px}h1{font:700 1.5rem Georgia,serif;margin:0}h2{font-size:1.05rem;margin:18px 0 6px}
+button{font:inherit;border:0;border-radius:8px;background:var(--acc);color:var(--on);padding:9px 12px;cursor:pointer}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+.v{display:flex;justify-content:space-between;width:100%;background:var(--card);color:var(--ink);margin:4px 0;text-align:left}
+#board{position:relative;display:grid;grid-template-columns:repeat(8,minmax(0,1fr));grid-template-rows:repeat(8,minmax(0,1fr));width:100%;aspect-ratio:1;margin:10px 0}
+#board svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}.hint{box-shadow:inset 0 0 0 5px #e8590c}
+.s{display:flex;align-items:center;justify-content:center;font-size:min(9.5vw,44px);line-height:1;background:#e3d9bd;cursor:pointer;min-width:0;min-height:0;overflow:hidden}
+.d{background:#5f8a8b}.sel{box-shadow:inset 0 0 0 4px #f2b01e}.last{background-image:linear-gradient(#f2b01e66,#f2b01e66)}
+.w{color:#fff;text-shadow:0 0 2px #000,0 0 2px #000}.b{color:#111}
+#msg{background:var(--card);border-radius:8px;padding:10px;min-height:3em}small{color:var(--mut)}
+:root:root:root{color-scheme:dark;--bg:#05070c;--card:#0d1a30;--ink:#fff;--mut:#aab8d0;--acc:#1e4b8f;--on:#fff}
+main{padding-bottom:90px}.s{background:#fff}.d{background:#416aa3}button{border-bottom:4px solid #0006;border-radius:12px;font-weight:700}
+#msg{border:1px solid #fff2;border-radius:16px}#msg.play{margin-left:56px;position:relative}#msg.play::before{content:'🦉';position:absolute;left:-54px;top:8px;font-size:42px}
+.bar{height:12px;background:#1b2640;border-radius:9px;overflow:hidden;margin:6px 0}.bar i{display:block;height:100%;width:0;background:#fff;transition:width .3s}
+.card{background:var(--card);border:1px solid #fff1;border-bottom-width:4px;border-radius:16px;padding:14px;margin:10px 0}.big{font-size:1.4rem;font-weight:800;color:#fff}
+nav{position:fixed;left:8px;right:8px;bottom:0;margin:0 auto env(safe-area-inset-bottom,0px);max-width:440px;display:flex;background:var(--card);border-radius:18px;padding:5px}nav button{flex:1;background:none;color:var(--ink);border:0;font-size:.8rem}nav .on{color:#fff;background:var(--acc)}
+body,button,h1,h2{font-family:system-ui,-apple-system,Roboto,sans-serif}body{font-variant-numeric:tabular-nums}h1{margin:4px 0 16px}h2{margin:24px 0 8px}
+.ic{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;vertical-align:-4px}.fire{color:#ff9f43}.bolt{color:#ffd43b}
+.card{margin:0 0 12px;padding:16px}.bar{height:10px;border:1px solid #fff3;margin:10px 0}
+.card .row{margin:12px 0 0}.card .row button{width:100%;display:flex;justify-content:space-between}.card .row button::after{content:'→'}
+.v{align-items:center;gap:12px;padding:8px 12px}.nm{flex:1}
+.mini{display:grid;grid-template-columns:repeat(8,8px);grid-auto-rows:8px;flex:none}.mini i{font:normal 8px/8px serif;text-align:center;background:#fff;color:#000}.mini i.d{background:#7d9dca}
+.badge{display:inline-block;font-size:.75rem;padding:1px 8px;border-radius:9px;border:1px solid #fff8;background:#fff;color:#000}.badge.b{background:#000;color:#fff;text-shadow:none}
+#msg.play::before{content:'♞';color:#fff}
+input,textarea,select{width:100%;font:inherit;margin-top:10px;padding:10px;border-radius:10px;border:1px solid #fff4;background:#05070c;color:#fff}
+</style></head><body><main id="app">Memuat…</main>
+<script src="chess.js"></script>
+<script>
+const O=[
+['Italian Game','w',[
+['Giuoco Pianissimo','e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6 d3 d6 O-O O-O',{4:'Gajah mengincar f7, titik terlemah hitam.',6:'c3 menyiapkan d4 di saat yang tepat.',8:'d3 menjaga e4. Bangun posisi dengan sabar.'}],
+['Two Knights 4.Ng5','e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5 d5 exd5 Na5 Bb5+ c6 dxc6 bxc6',{6:'Serangan ganda ke f7.',9:'Na5! Usir gajah, jangan ambil di d5 dulu.',13:'Hitam korban pion demi inisiatif.'}],
+['Evans Gambit','e4 e5 Nf3 Nc6 Bc4 Bc5 b4 Bxb4 c3 Ba5 d4 exd4 O-O',{6:'Korban pion sayap untuk merebut pusat.',8:'c3 dapat tempo dan menyiapkan d4.',12:'Rokade dulu; perkembangan lebih penting dari pion.'}]]],
+['Ruy Lopez','w',[
+['Closed','e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7 Re1 b5 Bb3 d6 c3 O-O',{4:'Menekan kuda penjaga e5.',10:'Re1 melindungi e4, ancaman di e5 jadi nyata.',14:'c3 menyiapkan d4 dan rumah c2 untuk gajah.'}],
+['Berlin','e4 e5 Nf3 Nc6 Bb5 Nf6 O-O Nxe4 d4 Nd6 Bxc6 dxc6 dxe5 Nf5',{5:'Berlin: pertahanan yang sangat kokoh.',8:'d4 membuka pusat sebelum hitam rokade.',13:'Kuda ke f5, pos yang ideal.'}],
+['Exchange','e4 e5 Nf3 Nc6 Bb5 a6 Bxc6 dxc6 O-O f6 d4 exd4 Nxd4',{6:'Rusak struktur pion hitam.',9:'f6 menjaga e5.',12:'Putih unggul struktur untuk endgame.'}]]],
+['Sicilian','b',[
+['Najdorf','e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 a6 Be3 e5 Nb3 Be6',{1:'c5 melawan d4 dari samping.',9:'a6 mencegah Bb5/Nb5, menyiapkan b5.',11:'e5 mengusir kuda dan merebut ruang.'}],
+['Dragon','e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 g6 Be3 Bg7 f3 O-O Qd2 Nc6',{9:'Gajah akan di-fianchetto di diagonal panjang.',11:'Gajah “naga”, senjata utama hitam.',15:'Kembangkan sambil menekan d4.'}],
+['Alapin','e4 c5 c3 d5 exd5 Qxd5 d4 Nf6 Nf3',{3:'Balas langsung di pusat.',5:'Menteri aman karena Nc3 tidak tersedia.'}]]],
+['French','b',[
+['Advance','e4 e6 d4 d5 e5 c5 c3 Nc6 Nf3 Qb6',{5:'Serang dasar rantai pion di d4.',9:'Tambah tekanan ke d4 dan b2.'}],
+['Winawer','e4 e6 d4 d5 Nc3 Bb4 e5 c5 a3 Bxc3+ bxc3 Ne7',{5:'Pin kuda, ancam e4.',9:'Rusak pion putih di lajur c.',11:'Kuda fleksibel ke f5 atau g6.'}],
+['Exchange','e4 e6 d4 d5 exd5 exd5 Nf3 Nf6 Bd3 Bd6',{5:'Posisi simetris; gajah c8 kini bebas.'}]]],
+["Queen's Gambit",'w',[
+['Declined','d4 d5 c4 e6 Nc3 Nf6 Bg5 Be7 e3 O-O Nf3',{2:'Tawarkan pion sayap untuk kuasai pusat.',6:'Pin menambah tekanan ke d5.'}],
+['Accepted','d4 d5 c4 dxc4 Nf3 Nf6 e3 e6 Bxc4 c5 O-O',{4:'Nf3 mencegah e5.',8:'Pion diambil kembali sambil berkembang.'}],
+['Slav','d4 d5 c4 c6 Nf3 Nf6 Nc3 dxc4 a4 Bf5 e3 e6 Bxc4',{3:'c6 menjaga d5 tanpa mengurung gajah c8.',8:'a4 mencegah b5.'}]]],
+["King's Indian",'b',[
+['Classical','d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 Nf3 O-O Be2 e5',{5:'Biarkan putih ambil pusat, lalu serang.',11:'e5! Pukulan pusat utama.'}],
+['Sämisch','d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 f3 O-O Be3 e5',{8:'f3 membentengi e4.',11:'Tetap lawan di pusat.'}],
+['Fianchetto','d4 Nf6 c4 g6 Nf3 Bg7 g3 O-O Bg2 d6 O-O',{6:'Putih meredam gajah hitam.',9:'Siapkan e5 lewat Nbd7 atau Nc6.'}]]]];
+const $=i=>document.getElementById(i),G={p:'♟',n:'♞',b:'♝',r:'♜',q:'♛',k:'♚'};
+let S={r:800,m:{}};try{S=JSON.parse(localStorage.getItem('dojo'))||S}catch(e){}
+const save=()=>{try{localStorage.setItem('dojo',JSON.stringify(S))}catch(e){}};
+let g,T={},sel,busy,token=0;
+S.w=S.w||{};if(!S.v){for(const k in S.m)S.m[k]=Math.min(1,S.m[k]);S.v=2;save()}
+const PLAN=['Kuasai pusat, serang f7, rokade cepat, lalu dorong d4.','Tekan kuda c6, bangun pusat c3 dan d4, pindahkan kuda b1 ke g3.','Lawan pusat dari samping, serang di sayap menteri lewat lajur c.','Serang rantai pion putih dengan c5, dan cari peran untuk gajah c8.','Tekan d5, taruh benteng di lajur c, lalu maju di sayap menteri.','Biarkan putih ambil pusat, pukul dengan e5, lalu serang raja lewat f5.'];
+const BOT={e:['Mudah',700],i:['Menengah',1000],h:['Sulit',1600]};
+function menu(i,j){token++;const k=i+'-'+j,n=S.m[k]||0,w=S.w[k]||'';
+$('app').innerHTML=`<div class="row"><button onclick="home()">Kembali</button></div><h2>${O[i][0]}: ${O[i][2][j][0]} ${stars(k)}</h2><div id="msg"></div>
+<h2>★ Hafal teori</h2><small>Selesaikan hafalan tanpa salah dan tanpa petunjuk.</small><div class="row"><button onclick="start('learn',${i},${j})">Pelajari</button><button onclick="start('drill',${i},${j})">Ujian hafalan</button></div>
+<h2>★★ Paham middlegame</h2><small>Lanjutkan 10 langkah dari akhir teori. Materi tidak boleh rugi, maksimal 2 teguran atau petunjuk.</small><div class="row">${n>=1?`<button onclick="start('mid',${i},${j})">Latih middlegame</button>`:'<small>Terkunci: raih bintang 1.</small>'}</div>
+<h2>★★★ Lancar dan pakem</h2><small>Lulus lawan tiga bot: menang, atau bertahan 30 langkah dengan unggul materi (bot Sulit cukup seimbang).</small><div class="row">${n>=2?Object.keys(BOT).map(x=>`<button onclick="start('test',${i},${j},'${x}')">${BOT[x][0]}${w.includes(x)?' ✓':''}</button>`).join(''):'<small>Terkunci: raih bintang 2.</small>'}</div>`;
+say('Rencana opening ini: '+PLAN[i]+' Ingat rencananya, bukan cuma urutan langkahnya.')}
+const material=()=>g.board().flat().reduce((a,p)=>p?a+(p.color==T.me?1:-1)*V[p.type]:a,0);
+function danger(){let worst;for(const c of g.moves({verbose:true}).filter(m=>m.captured)){g.move(c);const back=g.moves({verbose:true}).some(m=>m.to==c.to);g.undo();const loss=V[c.captured]-(back?V[c.piece]:0);if(loss>=100&&(!worst||loss>worst.loss))worst={loss,c,back}}return worst}
+function undoMine(){g.undo();busy=false;draw();say('Keputusan bagus. Sebelum melangkah, tanya: apa yang diancam lawan, dan apakah bidakku terlindung?')}
+function goOn(){busy=false;reply()}
+function end(ok){if(T.done)return;T.done=1;token++;const k=T.i+'-'+T.j;
+setTimeout(()=>over(ok?'Lulus! ★':'Belum lulus',[['Coba lagi',`start('${T.mode}',${T.i},${T.j},'${T.L}')`],['Pelajari lagi',`start('learn',${T.i},${T.j})`],['Tahap',`menu(${T.i},${T.j})`]]),0);
+if(!ok)return say('Belum lulus. Ingat rencananya: '+PLAN[T.i]+' Coba lagi, fokus pada bidak yang tidak terlindung.');
+if(T.mode=='mid'){S.m[k]=Math.max(2,S.m[k]||0);save();return say('Lulus! Bintang 2 diraih. Kamu sudah bisa melanjutkan opening ini tanpa hafalan.')}
+let w=S.w[k]||'';if(!w.includes(T.L))w+=T.L;S.w[k]=w;if(w.length==3)S.m[k]=3;save();say(w.length==3?'Luar biasa, bintang 3! Variasi ini sudah kamu kuasai.':`Lulus bot ${BOT[T.L][0]}. ${3-w.length} bot lagi.`)}
+const stars=k=>'★'.repeat(S.m[k]||0)+'☆'.repeat(3-(S.m[k]||0));
+const P={beranda:'M3 11l9-8 9 8M5 10v10h14V10',belajar:'M4 4h7v16H4zM13 4h7v16h-7z',latih:'M12 3a9 9 0 100 18 9 9 0 000-18zM12 8a4 4 0 100 8 4 4 0 000-8z',game:'M8 6h12M8 12h12M8 18h12M4 6h0M4 12h0M4 18h0',fire:'M12 3c1 5 6 6 6 11a6 6 0 01-12 0c0-3 2-4 2-6 2 1 3 2 3 4 2-2 2-5 1-9z',bolt:'M13 2L4 14h7l-1 8 9-12h-7z',chart:'M5 20v-7M12 20V4M19 20v-11'};
+const ic=n=>`<svg class="ic ${n}" viewBox="0 0 24 24"><path d="${P[n]}"/></svg>`;
+function mini(line,side){const c=new Chess();line.split(' ').forEach(m=>c.move(m));const a=c.board().flat().map((p,n)=>`<i class="${((n%8)+(n>>3))%2?'d':''}">${p?(p.color=='w'?{p:'♙',n:'♘',b:'♗',r:'♖',q:'♕',k:'♔'}[p.type]:G[p.type]+'\uFE0E'):''}</i>`);if(side=='b')a.reverse();return `<span class="mini">${a.join('')}</span>`}
+let tab='beranda';
+const today=(d=0)=>new Date(Date.now()-d*864e5).toDateString();
+function reward(x){S.x=(S.x||0)+x;if(S.day!=today()){S.streak=S.day==today(1)?(S.streak||0)+1:1;S.day=today()}save()}
+function practice(){const a=[];O.forEach((o,i)=>o[2].forEach((v,j)=>{if((S.m[i+'-'+j]||0)<3)a.push([i,j])}));const x=a[Math.random()*a.length|0]||[0,0];start('drill',...x)}
+function home(t){if(t)tab=t;const all=O.flatMap((o,i)=>o[2].map((v,j)=>S.m[i+'-'+j]||0)),sum=all.reduce((a,b)=>a+b,0),pct=Math.round(sum/(all.length*3)*100);token++;
+if(tab=='belajar')courses();else if(tab=='latih')$('app').innerHTML=`<h1>Latih</h1><div class="card"><b>${ic('belajar')} Pelatih opening</b><br><small>Uji hafalan variasi acak yang belum dikuasai.</small><div class="row"><button onclick="practice()">Mulai</button></div></div><div class="card"><b>${ic('latih')} Tantang bot</b><br><small>Terbuka setelah dapat bintang.</small><div class="row">${O.map((o,i)=>o[2].some((v,j)=>S.m[i+'-'+j])?`<button onclick="find(${i})">${o[0]}</button>`:'').join('')||'<small>Belum ada opening yang terbuka.</small>'}</div></div>`;
+else if(tab=='game')$('app').innerHTML='<h1>Game saya</h1>'+((S.h||[]).map(x=>`<div class="card"><b>${x[0]}</b><br><small>${x[1]} · bot ${x[2]}</small></div>`).join('')||`<div class="card" style="text-align:center">${mini('e4 e5','w').replace('mini','mini" style="justify-content:center')}<p><b>Belum ada pertandingan</b><br><small>Raih satu bintang, lalu tantang bot. Hasilnya tercatat di sini.</small></p><div class="row"><button onclick="home('belajar')">Mulai belajar</button></div></div>`);
+else $('app').innerHTML=`<h1>Dojo Opening</h1><div class="card big">${ic('fire')} ${S.day==today()||S.day==today(1)?S.streak:0} &nbsp; ${ic('bolt')} ${S.x||0} XP &nbsp; ${ic('chart')} ${S.r}</div><div class="card"><b>Penguasaan ${pct}%</b><div class="bar"><i style="width:${pct}%"></i></div><small>${S.day==today()?'Latihan hari ini sudah jalan. Mantap!':'Belum latihan hari ini.'}</small><div class="row"><button onclick="practice()">Perkuat hafalan</button></div></div><div class="card"><b>Lanjut belajar</b><div class="row"><button onclick="home('belajar')">Pilih opening</button></div></div>`;
+if(tab=='game')$('app').insertAdjacentHTML('beforeend',`<div class="card"><b>Sinkron chess.com</b><br><small>Cukup username, tanpa password.</small><input id="user" placeholder="username" autocapitalize="off"><div class="row"><button onclick="sync()">Ambil game terbaru</button></div><div id="list"></div></div><div class="card"><b>Impor PGN</b><textarea id="pgn" rows="5" placeholder="Tempel PGN di sini"></textarea><select id="side"><option value="w">Saya main Putih</option><option value="b">Saya main Hitam</option></select><div class="row"><button onclick="analyze($('pgn').value,$('side').value)">Analisis</button></div></div><div class="card" id="res" style="white-space:pre-line">Hasil analisis muncul di sini.</div>`);
+$('app').insertAdjacentHTML('beforeend','<nav>'+[['beranda','Beranda'],['belajar','Belajar'],['latih','Latih'],['game','Game']].map(x=>`<button class="${tab==x[0]?'on':''}" onclick="home('${x[0]}')">${ic(x[0])}<br>${x[1]}</button>`).join('')+'</nav>');scrollTo(0,0)}
+function courses(){token++;
+$('app').innerHTML=`<h1>Dojo Opening</h1><small>Peringkatmu ${S.r}. Pilih variasi, lalu naik dari hafalan (★) ke middlegame (★★) dan ujian bot (★★★).</small>`+O.map((o,i)=>{const n=o[2].filter((v,j)=>S.m[i+'-'+j]).length;
+return `<h2>${o[0]} <span class="badge ${o[1]=='w'?'':'b'}">${o[1]=='w'?'Putih':'Hitam'}</span></h2>`+o[2].map((v,j)=>`<button class="v" onclick="menu(${i},${j})">${mini(v[1],o[1])}<span class="nm">${v[0]}</span><span>${stars(i+'-'+j)}</span></button>`).join('')+(n?`<button onclick="find(${i})">Cari lawan</button>`:'<small>Kuasai satu variasi untuk membuka pertandingan.</small>')}).join('')}
+function screen(title,btns){$('app').innerHTML=`<div class="row"><button onclick="home()">Kembali</button></div><h2>${title}</h2><div class="bar"><i id="bar"></i></div><div id="msg" class="play"></div><div id="wrap"><div id="board"></div><div id="over"></div></div><div class="row">${btns}</div>`}
+const say=t=>$('msg').textContent=t;
+function why(m){if(/[kq]/.test(m.flags))return 'Rokade mengamankan raja dan mengaktifkan benteng.';
+if(m.san.includes('#'))return 'Skakmat!';
+if(m.san.includes('+'))return 'Skak, raja harus segera ditanggapi.';
+if(m.captured)return 'Memakan bidak. Cek apakah bisa dibalas.';
+if((m.piece=='n'||m.piece=='b')&&/[18]/.test(m.from[1]))return 'Mengembangkan perwira agar ikut menguasai pusat.';
+if(m.piece=='p'&&/[cde]/.test(m.to[0]))return 'Pion ini berebut ruang di pusat.';
+if(m.piece=='q')return 'Menteri bergerak; hati-hati jangan sampai dikejar.';
+return 'Memperbaiki posisi dan menyiapkan rencana berikutnya.'}
+const last=()=>g.history({verbose:true}).pop();
+const talk=()=>{const k=g.history().length-1,m=last();return `${m.san}: ${(T.note&&T.note[k])||why(m)}`};
+function start(mode,i,j,L){token++;const o=O[i],v=o[2][j];g=new Chess();sel=null;busy=false;
+T={mode,i,j,L,me:o[1],line:v[1].split(' '),note:v[2],err:0};
+if(mode=='mid'||mode=='test'){T.line.forEach(m=>g.move(m));T.from=T.line.length;T.book=[T.line];T.bot=mode=='mid'?900:BOT[L][1];T.base=material();
+screen(`${o[0]}: ${mode=='mid'?'middlegame':'bot '+BOT[L][0]}`,`<button onclick="hint()">Petunjuk</button><button onclick="finish(0)">Menyerah</button><button onclick="menu(${i},${j})">Tahap</button>`);
+draw();say('Teori selesai, sekarang berpikir sendiri. Rencanamu: '+PLAN[i]);return reply()}
+screen(`${o[0]}: ${v[0]}`,mode=='learn'?`<button onclick="step(-1)">Mundur</button><button onclick="step(1)">Maju</button><button onclick="start('drill',${i},${j})">Latihan hafalan</button>`:`<button onclick="hint()">Petunjuk</button><button onclick="menu(${i},${j})">Tahap</button>`);
+draw();if(mode=='learn')say('Tekan Maju untuk melihat tiap langkah.');else{say('Ingat rencananya: '+PLAN[i]+' Sekarang mainkan teorinya.');reply()}}
+function step(d){$('over').innerHTML='';const n=g.history().length;
+if(d>0&&n==T.line.length-1)setTimeout(()=>over('Teori selesai',[['Pelajari lagi',`start('learn',${T.i},${T.j})`],['Ujian hafalan',`start('drill',${T.i},${T.j})`]]),300);
+if(d<0)g.undo();else if(n<T.line.length)g.move(T.line[n]);
+const h=g.history(),k=h.length-1;draw();say(k<0?'Posisi awal. Perhatikan siapa yang menguasai pusat.':`${k%2==(T.me=='w'?0:1)?'Langkahmu':'Langkah lawan'} ${talk()}${T.note[k]?' (langkah kunci)':''}`)}
+function hint(){if(busy||T.done||g.turn()!=T.me)return;const n=g.history().length;
+if(!T.hint||T.hint.n!=n){let san;
+if(T.mode=='drill'){san=T.line[n];T.err++}else{T.err++;const h=g.history(),c=T.book.find(l=>l.length>n&&h.every((x,k)=>x==l[k]));
+if(c)san=c[n];else{const r=T.bot;T.bot=1200;san=think();T.bot=r}}
+T.hint={n,level:0,m:g.moves({verbose:true}).find(m=>m.san==san)}}
+const H=T.hint,m=H.m;H.level=Math.min(2,H.level+1);sel=null;draw();
+const nama={p:'pion',n:'kuda',b:'gajah',r:'benteng',q:'menteri',k:'raja'}[m.piece];
+say(H.level==1?`Gerakkan ${nama} di ${m.from}. Tekan Petunjuk sekali lagi untuk melihat arahnya.`:`Pindahkan ${nama} dari ${m.from} ke ${m.to}. Alasannya: ${(T.note&&T.note[n])||why(m)}`)}
+function reply(){const t=token;if(g.turn()==T.me||g.game_over())return;busy=true;
+setTimeout(()=>{if(t!=token)return;const h=g.history();let m;
+if(T.mode=='drill')m=T.line[h.length];
+else{const c=T.book.filter(l=>l.length>h.length&&h.every((x,k)=>x==l[k]));
+if(c.length)m=c[Math.random()*c.length|0][h.length];else m=think()}
+if(m)g.move(m);busy=false;draw();
+if(T.mode=='drill'&&g.history().length<T.line.length)$('msg').textContent+=' Lawan main '+talk();
+check()},450)}
+function tap(s){if(busy||T.mode=='learn'||T.done||g.turn()!=T.me)return;
+const p=g.get(s);if(p&&p.color==T.me){sel=s;return draw()}
+if(!sel)return;const m=g.move({from:sel,to:s,promotion:'q'});sel=null;if(!m)return draw();
+if(T.mode=='drill'){const want=T.line[g.history().length-1];
+if(m.san!=want){g.undo();T.err++;draw();const x=g.move(want),tip=why(x);g.undo();return say(`${m.san} bisa dimainkan, tapi bukan teorinya. Pikirkan tujuan langkah ini: ${tip}`)}
+say('Bagus! '+talk())}
+draw();check();if(T.done)return;
+if(T.mode=='mid'){const d=danger();if(d){busy=true;T.err++;say(`Tunggu dulu. Lawan bisa main ${d.c.san} dan memakan bidakmu di ${d.c.to}${d.back?', tukarannya merugikanmu':', tidak ada yang melindungi'}. Mau dipikir ulang?`);$('msg').insertAdjacentHTML('beforeend','<div class="row"><button onclick="undoMine()">Tarik langkah</button><button onclick="goOn()">Tetap lanjut</button></div>');return}}
+reply()}
+function check(){
+if(T.mode=='drill'){if(g.history().length>=T.line.length){T.done=1;const k=T.i+'-'+T.j;
+if(!T.err){S.m[k]=Math.max(1,S.m[k]||0);save();say('Sempurna! Penguasaan: '+stars(k))}else say(`Selesai dengan ${T.err} kesalahan. Ulangi tanpa salah untuk dapat bintang.`)
+over(T.err?'Hampir sempurna':'Sempurna! ★',[['Pelajari lagi',`start('learn',${T.i},${T.j})`],['Ulangi ujian',`start('drill',${T.i},${T.j})`],['Tahap berikutnya',`menu(${T.i},${T.j})`]])}return}
+if(g.game_over()){finish(g.in_checkmate()?(g.turn()==T.me?0:1):.5);return}
+if(T.mode!='match'){const n=(g.history().length-T.from)>>1,need=T.mode=='mid'?10:30,diff=material()-T.base;
+if(n>=need&&g.turn()==T.me)return end(T.mode=='mid'?diff>=-100&&T.err<=2:diff>=(T.L=='h'?-50:100));
+const d=g.turn()==T.me&&T.mode=='mid'&&danger();
+return say(`${g.history().length>T.from?talk():''} Langkah ${n}/${need}.${d?` Peluang: ada bidak lawan yang bisa kamu ambil dengan untung. Cari!`:''}`)}
+const h=g.history(),inBook=T.book.some(l=>h.every((x,k)=>x==l[k]));
+say(`${h.length?talk():''} ${inBook?'Masih dalam teori.':'Sudah di luar teori: amankan raja, aktifkan perwira, dan cek ancaman lawan.'}`)}
+function finish(res){if(T.done)return;if(T.mode!='match')return end(res==1||(res==.5&&(T.mode=='mid'||T.L=='h')));T.done=1;token++;const d=Math.round(32*(res-1/(1+10**((T.bot-S.r)/400))));S.r+=d;save();
+S.h=[[res==1?'Menang':res?'Seri':'Kalah',O[T.i][0],T.bot],...(S.h||[])].slice(0,20);save();say(`${res==1?'Menang':res?'Seri':'Kalah'}. Peringkat ${S.r} (${d>=0?'+':''}${d}).`);over(res==1?'Menang!':res?'Seri':'Kalah',[['Lawan baru',`find(${T.i})`],['Menu','home()']])}
+function find(i){token++;const t=token,o=O[i];
+const got=o[2].map((v,j)=>[v,S.m[i+'-'+j]||0]).filter(x=>x[1]);
+const avg=got.reduce((a,x)=>a+x[1],0)/got.length;
+const bot=Math.round(S.r+(avg-1.5)*120+Math.random()*120-60);
+const name=['Bot Garuda','Bot Komodo','Bot Rajawali','Bot Badak','Bot Elang'][Math.random()*5|0];
+screen(o[0],'');say('Mencari lawan setara…');
+setTimeout(()=>{if(t!=token)return;g=new Chess();sel=null;busy=false;
+T={mode:'match',i,me:o[1],bot,book:got.map(x=>x[0][1].split(' '))};
+screen(`${name} (${bot})`,`<button onclick="hint()">Petunjuk</button><button onclick="finish(0)">Menyerah</button><button onclick="find(${i})">Lawan baru</button>`);
+draw();say('Lawan ditemukan. Mainkan '+o[0]+'.');reply()},1500)}
+const V={p:100,n:320,b:330,r:500,q:900,k:0};
+function score(){let s=0;g.board().forEach((r,y)=>r.forEach((p,x)=>{if(!p)return;let v=V[p.type];
+if(p.type!='k'&&p.type!='r'&&p.type!='q')v+=14-4*(Math.abs(x-3.5)+Math.abs(y-3.5));
+s+=p.color=='w'?v:-v}));return g.turn()=='w'?s:-s}
+function nega(d,a,b){if(g.in_checkmate())return -1e5-d;
+const q=d<=0;if(q){const s=score();if(s>=b||d<=-1||T.bot<1100)return s;a=Math.max(a,s)}
+let ms=g.moves();if(q)ms=ms.filter(m=>m.includes('x'));else ms.sort((x,y)=>y.includes('x')-x.includes('x'));
+if(!ms.length)return q?a:0;
+for(const m of ms){g.move(m);const s=-nega(d-1,-b,-a);g.undo();if(s>=b)return s;if(s>a)a=s}return a}
+function think(){const ms=g.moves();if(Math.random()<Math.max(0,(1100-T.bot)/1000))return ms[Math.random()*ms.length|0];
+const depth=T.bot<1000?1:T.bot<1500?2:3;let best,bs=-1e9;
+for(const m of ms){g.move(m);const s=-nega(depth-1,-1e9,1e9)+Math.random()*10;g.undo();if(s>bs){bs=s;best=m}}return best}
+function spark(e){const r=e.getBoundingClientRect();for(let k=0;k<7;k++){const s=document.createElement('span'),a=k*6.283/7;s.className='spark';s.textContent='✦';s.style.cssText=`left:${r.left+r.width/2}px;top:${r.top+r.height/2}px;--x:${Math.cos(a)*r.width*.8}px;--y:${Math.sin(a)*r.width*.8}px`;document.body.appendChild(s);setTimeout(()=>s.remove(),650)}}
+function down(ev,s){ev.preventDefault();tap(s);if(sel!=s)return;
+const src=document.querySelector(`[data-s="${s}"] span`),f=src.cloneNode(true);f.classList.add('ghost');f.style.fontSize=getComputedStyle(src.parentNode).fontSize;document.body.appendChild(f);src.style.opacity=.25;
+const move=e=>{f.style.left=e.clientX+'px';f.style.top=e.clientY+'px'};move(ev);
+const up=e=>{f.remove();src.style.opacity=1;removeEventListener('pointermove',move);removeEventListener('pointerup',up);removeEventListener('pointercancel',up);
+if(e.type=='pointercancel')return;const q=document.elementFromPoint(e.clientX,e.clientY),t=q&&q.closest('[data-s]');if(t&&t.dataset.s!=s)tap(t.dataset.s)};
+addEventListener('pointermove',move);addEventListener('pointerup',up);addEventListener('pointercancel',up)}
+function over(title,list){reward(/★|Menang/.test(title)?20:5);const o=$('over');if(o)o.innerHTML=`<b>${title}</b><div class="row">${list.map(x=>`<button onclick="${x[1]}">${x[0]}</button>`).join('')}<button onclick="$('over').innerHTML=''">Lihat papan</button></div>`}
+function draw(){const b=$('board');b.innerHTML='';const l=g.history({verbose:true}).pop();
+for(let n=0;n<64;n++){const k=T.me=='b'?63-n:n,x=k%8,y=k/8|0,s='abcdefgh'[x]+(8-y),p=g.get(s),e=document.createElement('div');
+e.className='s'+((x+y)%2?' d':'')+(sel==s?' sel':'')+(l&&(l.from==s||l.to==s)?' last':'');
+if(p){e.innerHTML=`<span class="${p.color}">${G[p.type]}&#xFE0E;</span>`}
+const H=T.hint&&T.hint.n==g.history().length?T.hint:null;if(H&&H.m.from==s)e.className+=' hint';
+e.dataset.s=s;e.onpointerdown=ev=>down(ev,s);b.appendChild(e)}
+const len=g.history().length;$('bar').style.width=Math.min(100,100*(T.mode=='match'?0:T.from?(len-T.from)/(T.mode=='mid'?20:60):len/T.line.length))+'%';if(l&&len>(T.n||0)&&!(T.from&&len<=T.from))spark(b.querySelector(`[data-s="${l.to}"]`));T.n=len;
+const H=T.hint;if(H&&H.level==2&&H.n==g.history().length){const at=s=>{let x=s.charCodeAt(0)-97,y=8-s[1];if(T.me=='b'){x=7-x;y=7-y}return[x+.5,y+.5]},[a,c]=at(H.m.from),[d,f]=at(H.m.to);
+b.insertAdjacentHTML('beforeend',`<svg viewBox="0 0 8 8"><marker id="ah" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="3" markerHeight="3" orient="auto"><path d="M0 0L10 5L0 10z" fill="#e8590c"/></marker><line x1="${a}" y1="${c}" x2="${d}" y2="${f}" stroke="#e8590c" stroke-width=".18" opacity=".85" marker-end="url(#ah)"/></svg>`)}}
+function analyze(pgn,side){const out=$('res'),c=new Chess();if(!c.load_pgn(pgn.trim(),{sloppy:true})||!c.history().length)return out.textContent='PGN tidak terbaca. Salin seluruh teks PGN, lalu coba lagi.';
+const h=c.history();let n=0,best;O.forEach(o=>o[2].forEach(v=>{const l=v[1].split(' ');let k=0;while(k<l.length&&l[k]==h[k])k++;if(k>n){n=k;best={name:o[0]+': '+v[0],l}}}));
+const no=k=>`${(k>>1)+1}${k%2?'...':'.'} `,t=[];
+if(n<3)t.push('Opening ini belum ada di daftar pelajaran.');else{t.push(`Paling dekat dengan ${best.name}.`);if(n==best.l.length)t.push('Kamu mengikuti teori sampai akhir variasi. Bagus!');else if(n==h.length)t.push('Game selesai selagi masih dalam teori.');else t.push(`${(n%2?'b':'w')==side?'Kamu':'Lawan'} keluar teori di ${no(n)}${h[n]}. Teori yang dipelajari: ${best.l[n]}.`)}
+const old=[g,T];g=new Chess();T={me:side};let found=0;for(let k=0;k<h.length&&found<3;k++){g.move(h[k]);if((k%2?'b':'w')!=side)continue;const d=danger();if(d){found++;t.push(`Cek ${no(k)}${h[k]}: lawan bisa main ${d.c.san} dan untung materi di ${d.c.to}.`)}}[g,T]=old;
+if(!found)t.push('Tidak terlihat bidak yang dibiarkan gratis.');out.textContent=t.join('\n\n');out.scrollIntoView({behavior:'smooth'})}
+let games=[];
+async function sync(){const u=$('user').value.trim().toLowerCase(),box=$('list');if(!u)return;box.textContent='Mengambil game…';
+try{const get=async url=>{const r=await fetch(url);if(!r.ok)throw r.status;return r.json()};
+const a=(await get(`https://api.chess.com/pub/player/${encodeURIComponent(u)}/games/archives`)).archives;
+games=a.length?(await get(a[a.length-1])).games.filter(x=>x.rules=='chess'&&x.pgn).slice(-8).reverse():[];
+box.innerHTML=games.map((x,i)=>{const w=x.white.username.toLowerCase()==u,o=w?x.black:x.white;return `<div class="row"><button onclick="analyze(games[${i}].pgn,'${w?'w':'b'}')">${w?'Putih':'Hitam'} vs ${String(o.username).replace(/[^\w-]/g,'')}</button></div>`}).join('')||'Belum ada game di bulan terakhir.'}
+catch(e){box.textContent=e===404?'Username tidak ditemukan.':'Sinkron tidak bisa jalan di halaman ini. Unduh file HTML-nya dan pasang di hosting sendiri, atau pakai Impor PGN di bawah.'}}
+if(window.Chess)home();else $('app').textContent='Gagal memuat mesin catur. Periksa internet lalu muat ulang.';
+</script><script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js')</script>
+</body></html>
